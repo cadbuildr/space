@@ -1,15 +1,15 @@
 ---
 name: cadbuildr-space
-description: CubeSat design as CADbuildr code: CDS 1U-12U structures, PC/104 board stacks, face panels, deployers (rail or tab) and the CDS fit checks (rail clearance, stack height, mass budget, centre of gravity, deployer fit). Use when a design is a CubeSat or smallsat, needs a PC/104 stack, or must load into a CubeSat deployer; pair with the cadbuildr-vendor-* space catalogs for real parts.
+description: CubeSat design as CADbuildr code (cadbuildr.space.cubesat): CDS 1U-12U structures, PC/104 board stacks, face panels, deployers (rail or tab) and the CDS fit checks (rail clearance, stack height, mass budget, centre of gravity, deployer fit). Use when a design is a CubeSat or smallsat, needs a PC/104 stack, or must load into a CubeSat deployer; pair with the cadbuildr-vendor-* space catalogs for real parts.
 ---
 
-# CubeSats (`cadbuildr-space`)
+# CubeSats (`cadbuildr-space`, `cadbuildr.space.cubesat`)
 
 ```python
 from cadbuildr.foundation import Assembly, show
-from cadbuildr.space import (CubeSat, CubeSatDeployer, CubeSatStructure,
-                             PC104Board, StackModule, BoxModule, FacePanel,
-                             face_panel_size, size)
+from cadbuildr.space.cubesat import (CubeSat, CubeSatDeployer, CubeSatStructure,
+                                     PC104Board, StackModule, BoxModule, FacePanel,
+                                     face_panel_size, size)
 
 sat = CubeSat("3U")                        # or structure=from_sku("endurosat:STRUCTURE-3U")
 obc = BoxModule(65, 40, 7, label="OBC", mass_kg=0.03)
@@ -21,6 +21,11 @@ sat.mount(FacePanel(98, 98, 7, notch=9, style="antenna"), face="pz")   # +Z end
 report = sat.fit_report()                  # attached to the satellite
 ```
 
+- Import from `cadbuildr.space.cubesat` (its `__all__` is the API). PC/104
+  lives in `cadbuildr.electronics.pc104`; `PC104Board` / `PC104Stack` are
+  re-exported here. The 0.1.x paths (`cadbuildr.space.CubeSat`,
+  `cadbuildr.space.cds`, `cadbuildr.space.pc104`...) warn and go in 0.3.0.
+  Don't use `set_name` (private): set `obj.name = StringParameter(value=...)`.
 - Satellite frame: origin at the -Z rail ends, +Z along the length,
   `sat.structure.envelope` = (X, Y, Z) mm, `stack_zone` = free Z range,
   `columns` = 1U column centres.
@@ -58,7 +63,7 @@ report = sat.fit_report()                  # attached to the satellite
   `space.cds.protrusion_z`, `space.cds.minus_z`, `space.board_in_rail`,
   `space.stack_height`, `space.stack_collision`, `space.cds.mass`,
   `space.cds.cg`, `space.deployer.protrusion`, `space.deployer.length`.
-- `cds.SIZES` / `size("6U")`: published envelope, mass and CG limits;
+- `SIZES` / `size("6U")` (`cadbuildr.space.cubesat.cds`): published envelope, mass and CG limits;
   `APPROXIMATED` in each module lists what is drawn without a published
   value (rail L-angle wall, end-frame inset, header position, panel fit,
   tie-rod clamping).
@@ -69,7 +74,7 @@ From its GitHub tag (PyPI release to come):
 
 ```toml
 dependencies = [
-  "cadbuildr-space @ git+https://github.com/cadbuildr/space.git@v0.1.5",
+  "cadbuildr-space @ git+https://github.com/cadbuildr/space.git@v0.2.0",
 ]
 ```
 

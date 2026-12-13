@@ -3,8 +3,8 @@
 import pytest
 from cadbuildr.foundation import Assembly
 
-from cadbuildr.space import (
-    BOARD,
+from cadbuildr.electronics.pc104 import BOARD
+from cadbuildr.space.cubesat import (
     SIZES,
     BoxModule,
     CubeSat,

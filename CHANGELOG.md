@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.2.0 (2026-12-13)
+
+Restructured into a domain package with a CubeSat subpackage.
+
+- **Moved:** the CubeSat modules now live in `cadbuildr.space.cubesat`
+  (`cds`, `structure`, `deployers`, `modules`, `checks`, `interfaces`,
+  `catalog`; `cubesat.py` is now `cubesat/satellite.py`). Import from
+  `cadbuildr.space.cubesat`: `from cadbuildr.space.cubesat import CubeSat`.
+- **Moved:** PC/104 (`PC104Board`, `PC104Stack`, `BOARD`, `HEADER`...) is now
+  `cadbuildr.electronics.pc104` (cadbuildr-electronics 0.5.0, now a
+  dependency at `>=0.5.0`); `cadbuildr.space.cubesat` re-exports
+  `PC104Board` and `PC104Stack`. Their library ids are now
+  `electronics.pc104:<Class>`.
+- **Deprecated, removed in 0.3.0:** the old paths `cadbuildr.space.<module>`
+  and the top-level names (`from cadbuildr.space import CubeSat`) still work
+  with a `DeprecationWarning`.
+- **Private:** `set_name` and `cadbuildr.space.hardware` are no longer public
+  (name parts with `obj.name = StringParameter(value=...)`).
+- README rewritten for users; the maintainer card is in `PACKAGE.md`. The
+  Hub hero is a landscape image; the vendor BOM showcase groups repeated parts
+  ("4× EnduroSat 3U Solar Panel").
+- **Removed:** the `examples` extra. The vendor catalogs depend on this
+  package, so install the ones `examples/cubesat_3u.py` uses directly.
+- Requires `cadbuildr-foundation>=0.4.1,<0.5.0`.
+
 ## 0.1.5 (2026-12-12)
 
 - `width_mm`, `depth_mm` and `height_mm` now use the same definition as

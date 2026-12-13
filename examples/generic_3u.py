@@ -8,9 +8,9 @@ into a generic 3U deployer (door open). Every mass is a design
 allocation. ``cubesat_3u.py`` builds the same from vendor parts.
 """
 
-from cadbuildr.foundation import Assembly, show
+from cadbuildr.foundation import Assembly, StringParameter, show
 
-from cadbuildr.space import (
+from cadbuildr.space.cubesat import (
     BoxModule,
     CubeSat,
     CubeSatDeployer,
@@ -19,7 +19,6 @@ from cadbuildr.space import (
     PC104Board,
     StackModule,
     face_panel_size,
-    set_name,
 )
 
 
@@ -78,7 +77,7 @@ pod = CubeSatDeployer(
     outer=(130.0, 130.0, 414.0), slot_size="3U", cutaway=True, door_open=105.0
 )  # door swung open for the view
 launch = Assembly()
-set_name(launch, "SPC-0000", "LAUNCH CONFIGURATION", "GENERIC 3U")
+launch.name = StringParameter(value="SPC-0000 LAUNCH CONFIGURATION, GENERIC 3U")
 launch.ground(pod, at=(0.0, 0.0, 0.0))
 launch.connect(sat.interface("rails"), pod.interface("slot_0"))
 report = sat.fit_report(deployer=pod)

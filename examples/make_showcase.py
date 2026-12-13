@@ -84,19 +84,28 @@ def main() -> None:
 
     ns = _run("cubesat_3u.py", run_name="example")
     _, sat, _, _ = ns["build"]()
+    # one row per part number: repeated parts are grouped with a quantity
+    rows: dict = {}
+    for p in sat.items():
+        hook = getattr(p.item, "__bom__", None)
+        if not callable(hook):
+            continue
+        row = hook()
+        v = row["vendors"][0]
+        mass = row.get("mass_kg") if row.get("mass_kg") is not None else p.mass_kg
+        key = (v["vendor"], row["part_number"])
+        if key in rows:
+            rows[key]["qty"] += 1
+        else:
+            rows[key] = {"qty": 1, "part": row["designation"], "vendor": v["vendor"],
+                         "pn": row["part_number"], "mass": mass, "url": v["url"]}  # fmt: skip
     with open(OUT / "vendor_3u_bom.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["part", "vendor", "part number", "mass (kg)", "link"])
-        for p in sat.items():
-            hook = getattr(p.item, "__bom__", None)
-            if not callable(hook):
-                continue
-            row = hook()
-            v = row["vendors"][0]
-            mass = row.get("mass_kg") if row.get("mass_kg") is not None else p.mass_kg
-            w.writerow(
-                [row["designation"], v["vendor"], row["part_number"], mass, v["url"]]
-            )
+        w.writerow(["qty", "part", "vendor", "part number", "unit mass (kg)", "mass (kg)", "link"])
+        for r in rows.values():
+            total = round(r["mass"] * r["qty"], 4) if r["mass"] is not None else None
+            label = f"{r['qty']}× {r['part']}" if r["qty"] > 1 else r["part"]
+            w.writerow([r["qty"], label, r["vendor"], r["pn"], r["mass"], total, r["url"]])
     print("wrote", *sorted(x.name for x in OUT.iterdir()))
 
 

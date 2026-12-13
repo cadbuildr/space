@@ -20,13 +20,13 @@ budget, centre of gravity, deployer fit) and the BOM prints with the vendor
 product links.
 """
 
-from cadbuildr.foundation import Assembly, show
+from cadbuildr.foundation import Assembly, StringParameter, show
 from cadbuildr.stdlib.catalogs import from_sku
 
 import cadbuildr.vendors.endurosat  # noqa: F401 - registers the catalogs
 import cadbuildr.vendors.gomspace  # noqa: F401
 import cadbuildr.vendors.isispace  # noqa: F401
-from cadbuildr.space import CubeSat, PC104Board, StackModule, set_name
+from cadbuildr.space.cubesat import CubeSat, PC104Board, StackModule
 
 #: Design allocations for our own parts (no vendor data): a bare carrier
 #: PCB and the payload volume in the top unit.
@@ -70,7 +70,7 @@ def build():
     # footprint and length)
     pod = from_sku("isispace:QUADPACK-12UXL", cutaway=True)  # door open, front wall off
     mission = Assembly()
-    set_name(mission, "SPC-0000", "LAUNCH CONFIGURATION", "EXAMPLE 3U")
+    mission.name = StringParameter(value="SPC-0000 LAUNCH CONFIGURATION, EXAMPLE 3U")
     mission.ground(pod, at=(0.0, 0.0, 0.0))
     mission.connect(sat.interface("rails"), pod.interface("slot_3"))  # the front slot of the 2 x 2 grid
 

@@ -2,7 +2,7 @@
 
 :class:`CubeSat` grounds a structure, records every item placed in it
 (position, orientation, mass from the item's BOM data) and runs the CDS
-fit checks (:mod:`cadbuildr.space.checks`): rail clearance (nothing beyond
+fit checks (:mod:`cadbuildr.space.cubesat.checks`): rail clearance (nothing beyond
 the 6.5 mm protrusion zone, boards clear of the rail walls), stack height
 (the PC/104 stack fits between the end frames), mass budget (CDS maximum
 for the size) and centre of gravity (CDS limits per axis).
@@ -31,10 +31,11 @@ import numpy as np
 from cadbuildr.foundation import Assembly
 from cadbuildr.foundation.library import OneOf
 
-from . import cds, hardware
-from ._geom import hole, set_name
-from ._library import assembly
-from .pc104 import PC104Stack
+from . import cds
+from . import _hardware as hardware
+from .._geom import hole, set_name
+from .._library import assembly
+from cadbuildr.electronics.pc104 import PC104Stack
 from .structure import CubeSatStructure
 
 __all__ = ["CubeSat", "Placed", "mass_of"]
@@ -373,7 +374,7 @@ class CubeSat(Assembly):
             "internal",
             None,
         )
-        from .pc104 import BOARD, DAUGHTER_STANDOFF
+        from cadbuildr.electronics.pc104 import BOARD, DAUGHTER_STANDOFF
 
         for lv in st.levels:
             rec.children.append(
