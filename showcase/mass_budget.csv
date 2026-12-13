@@ -1,0 +1,17 @@
+item,mass (kg)
+CDS CubeSat structure,0.3
+EPS,0.15
+battery,0.35
+OBC carrier,0.05
+OBC,0.03
+radio carrier,0.05
+UHF radio,0.03
+ADCS,0.25
+payload,0.9
+solar px,0.15
+solar nx,0.15
+solar py,0.15
+solar ny,0.15
+UHF antenna,0.09
+total,2.8
+CDS limit (3U),6.0

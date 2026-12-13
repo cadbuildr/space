@@ -1,0 +1,89 @@
+[project]
+name = "cadbuildr-space"
+version = "0.1.5"
+description = "Space as code for CADbuildr: the CubeSat Design Specification (1U-12U envelopes, rails, mass and CG limits), PC/104 boards and the CubeSat Kit stack, deployer interfaces (rail and tab), and CDS fit checks"
+readme = "README.md"
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.5.0",
+    "cadbuildr-stdlib>=0.6.1,<0.8.0",
+    "cadbuildr-electronics>=0.3.0,<0.5.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+# examples/cubesat_3u.py builds from vendor catalogs
+examples = [
+    "cadbuildr-vendor-endurosat>=0.1.0,<0.2.0",
+    "cadbuildr-vendor-gomspace>=0.1.0,<0.2.0",
+    "cadbuildr-vendor-isispace>=0.1.0,<0.2.0",
+]
+
+# Library discovery (cadbuildr.foundation.library).
+[project.entry-points."cadbuildr.libraries"]
+space = "cadbuildr.space"
+
+# Hub library metadata.
+[tool.cadbuildr.library]
+import_root = "cadbuildr.space"
+version_spec = ">=0.1.0,<0.2.0"
+keywords = ["cubesat", "CDS", "PC/104", "deployer", "satellite", "smallsat", "space", "fit check"]
+example = "examples/generic_3u.py"
+
+[tool.cadbuildr.hub]
+description = "CubeSats as code: CDS 1U-12U structures, PC/104 stacks, panels and deployers, with the CDS fit checks"
+preview = "preview.png"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "CDS fit report"
+path = "showcase/fit_report.md"
+description = "The generic 3U against the CubeSat Design Specification: rail clearance, stack height, mass, centre of gravity, deployer fit"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Mass budget"
+path = "showcase/mass_budget.csv"
+description = "Mass of each item of the generic 3U against the 6 kg CDS limit"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Bill of materials: vendor-built 3U"
+path = "showcase/vendor_3u_bom.csv"
+description = "examples/cubesat_3u.py: EnduroSat, GomSpace and ISISPACE parts, each linked to its vendor page"
+
+[[tool.cadbuildr.hub.showcase]]
+title = "Renders"
+path = "showcase/renders/"
+description = "CADbuildr Prototype captures: closed, panels off, the PC/104 stack and battery, loaded in a deployer"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+cadbuildr-electronics = { git = "https://github.com/cadbuildr/electronics", tag = "v0.3.0" }
+cadbuildr-stdlib = { git = "https://github.com/cadbuildr/stdlib", tag = "v0.6.1" }
+cadbuildr-vendor-endurosat = { git = "https://git.cadbuildr.com/cadbuildr/vendor-endurosat", tag = "v0.1.3" }
+cadbuildr-vendor-gomspace = { git = "https://git.cadbuildr.com/cadbuildr/vendor-gomspace", tag = "v0.1.3" }
+cadbuildr-vendor-isispace = { git = "https://git.cadbuildr.com/cadbuildr/vendor-isispace", tag = "v0.1.3" }
