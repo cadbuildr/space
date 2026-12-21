@@ -19,10 +19,31 @@ import warnings
 from typing import Any
 
 from . import specs  # noqa: F401 - registers the space spec keys
+from .cubesat.interfaces import (
+    CubeSatRails,
+    DeployerSlot,
+    PC104Header,
+    PC104Stack as PC104StackInterface,
+    PanelFace,
+    PayloadBase,
+    PayloadMount,
+    SolarPanelMount,
+)
 
 __version__ = "0.2.0"
 
-__all__ = ["cubesat", "specs"]
+__all__ = [
+    "CubeSatRails",
+    "DeployerSlot",
+    "PC104Header",
+    "PC104StackInterface",
+    "PanelFace",
+    "PayloadBase",
+    "PayloadMount",
+    "SolarPanelMount",
+    "cubesat",
+    "specs",
+]
 
 #: Old top-level names (0.1.x) -> module that now holds them. Removed in 0.3.0.
 _MOVED = {

@@ -43,7 +43,12 @@ from . import cds
 from . import _hardware as hardware
 from .._geom import box, cyl, hole, paint, rbox, set_name, xhole, yhole
 from .._library import assembly, part
-from .interfaces import CubeSatRails
+from .interfaces import (
+    CubeSatRails,
+    PC104Stack as PC104StackInterface,
+    PayloadMount,
+    SolarPanelMount,
+)
 from cadbuildr.electronics.pc104 import BOARD
 
 __all__ = [
@@ -258,7 +263,7 @@ def compose_structure(
     _interfaces(groups[0], lo, s, style, H, fin)
     for g in groups:
         asm.ground(g, at=(0.0, 0.0, 0.0))
-    for name in _FACE_NAMES:
+    for name in _FACE_NAMES + _TYPED_INTERFACE_NAMES:
         asm.expose(groups[0].interface(name), name)
     asm.size = s.id
     asm.spec = s
@@ -288,6 +293,15 @@ _FACE_NAMES = (
     "face_pz",
 )
 
+_TYPED_INTERFACE_NAMES = (
+    "pc104_stack",
+    "payload_mount",
+    "solar_mount_px",
+    "solar_mount_nx",
+    "solar_mount_py",
+    "solar_mount_ny",
+)
+
 
 def _interfaces(
     asm: Any, frame: Part, s: cds.CubeSatSize, style: str, H: float, fin: float
@@ -302,6 +316,14 @@ def _interfaces(
         PlaneFace(name="stack_base"),
         frame.add_anchor(make_anchor("stack_base", (0.0, 0.0, FRAME["t"]))),
     )
+    frame.add_interface(
+        PC104StackInterface(pitch=2.54, pins=104),
+        frame.add_anchor(make_anchor("pc104_stack", (0.0, 0.0, FRAME["t"]))),
+    )
+    frame.add_interface(
+        PayloadMount(size=s.id),
+        frame.add_anchor(make_anchor("payload_mount", (0.0, 0.0, FRAME["t"]))),
+    )
     faces = {
         "face_px": ((W / 2, 0.0, H / 2 - fin), (1.0, 0.0, 0.0)),
         "face_nx": ((-W / 2, 0.0, H / 2 - fin), (-1.0, 0.0, 0.0)),
@@ -315,11 +337,18 @@ def _interfaces(
                 make_anchor(name, pos, z_axis=normal, x_axis=(0.0, 0.0, 1.0))
             ),
         )
+        mount_name = name.replace("face_", "solar_mount_")
+        frame.add_interface(
+            SolarPanelMount(size=s.id, face=name),
+            frame.add_anchor(
+                make_anchor(mount_name, pos, z_axis=normal, x_axis=(0.0, 0.0, 1.0))
+            ),
+        )
     frame.add_interface(
         PlaneFace(name="face_pz"),
         frame.add_anchor(make_anchor("face_pz", (0.0, 0.0, H - fin))),
     )
-    for name in _FACE_NAMES:
+    for name in _FACE_NAMES + _TYPED_INTERFACE_NAMES:
         asm.expose(frame.interface(name), name)
 
 

@@ -26,7 +26,17 @@ from .catalog import CatalogItem
 from .cds import PROTRUSION_MAX, RAIL, SIZES, CubeSatSize, size
 from .checks import fit_report
 from .deployers import CubeSatDeployer
-from .interfaces import CubeSatRails, DeployerSlot
+from . import interfaces
+from .interfaces import (
+    CubeSatRails,
+    DeployerSlot,
+    PC104Header,
+    PC104Stack as PC104StackInterface,
+    PanelFace,
+    PayloadBase,
+    PayloadMount,
+    SolarPanelMount,
+)
 from .modules import BoxModule, FacePanel, StackModule, face_panel_size, outline_only
 from .satellite import CubeSat, mass_of
 from .structure import CubeSatStructure
@@ -42,13 +52,20 @@ __all__ = [
     "DeployerSlot",
     "FacePanel",
     "PC104Board",
+    "PC104Header",
     "PC104Stack",
+    "PC104StackInterface",
     "PROTRUSION_MAX",
+    "PanelFace",
+    "PayloadBase",
+    "PayloadMount",
     "RAIL",
     "SIZES",
+    "SolarPanelMount",
     "StackModule",
     "face_panel_size",
     "fit_report",
+    "interfaces",
     "mass_of",
     "outline_only",
     "size",

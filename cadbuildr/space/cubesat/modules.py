@@ -32,6 +32,12 @@ from cadbuildr.foundation.library import Num, OneOf
 
 from .._geom import box, cyl, hole, material_for, paint, poly, set_name, xcyl
 from .._library import assembly, part
+from .interfaces import (
+    PC104Header,
+    PC104Stack as PC104StackInterface,
+    PanelFace,
+    PayloadBase,
+)
 from cadbuildr.electronics.pc104 import (
     BOARD,
     DAUGHTER_HOLE_INSET,
@@ -350,6 +356,16 @@ def compose_stack_module(
                 rot_deg=(0.0, 0.0, 0.0 if sx > 0 else 180.0),
             )
     asm.expose(body.interface("top"), "top")
+    base.add_interface(
+        PC104Header(pitch=2.54, pins=104),
+        base.add_anchor(make_anchor("pc104_header", (0.0, 0.0, 0.0), z_down=True)),
+    )
+    asm.expose(base.interface("pc104_header"), "pc104_header")
+    body.add_interface(
+        PC104StackInterface(pitch=2.54, pins=104),
+        body.add_anchor(make_anchor("pc104_stack", (0.0, 0.0, height - t))),
+    )
+    asm.expose(body.interface("pc104_stack"), "pc104_stack")
     overall = float(height)
     if aperture:
         # an optical payload: lens barrel on the housing's top face, the
@@ -485,6 +501,11 @@ def compose_box_module(
     sh = BoxModuleShield(length, width, float(height) - t, inset, color)
     set_name(sh, f"{pn}-02", "SHIELD")
     asm.ground(sh, at=(0.0, 0.0, t))
+    brd.add_interface(
+        PayloadBase(),
+        brd.add_anchor(make_anchor("payload_base", (0.0, 0.0, 0.0), z_down=True)),
+    )
+    asm.expose(brd.interface("payload_base"), "payload_base")
     asm.label = label
     asm.size = (float(length), float(width), float(height))
     asm.board_thickness = t
@@ -792,6 +813,11 @@ def compose_face_panel(
         sub.add_anchor(make_anchor("back", (0.0, 0.0, 0.0), z_down=True)),
     )
     asm.expose(sub.interface("back"), "back")
+    sub.add_interface(
+        PanelFace(style=style),
+        sub.add_anchor(make_anchor("panel_face", (0.0, 0.0, 0.0), z_down=True)),
+    )
+    asm.expose(sub.interface("panel_face"), "panel_face")
     asm.substrate = sub
     asm.mount_thickness = sub.t  # what a screw head seats on
     asm.style = style
