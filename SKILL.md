@@ -1,6 +1,6 @@
 ---
 name: cadbuildr-space
-description: CubeSat design as CADbuildr code (cadbuildr.space.cubesat): CDS 1U-12U structures, PC/104 board stacks, face panels, deployers (rail or tab) and the CDS fit checks (rail clearance, stack height, mass budget, centre of gravity, deployer fit). Use when a design is a CubeSat or smallsat, needs a PC/104 stack, or must load into a CubeSat deployer; pair with the cadbuildr-vendor-* space catalogs for real parts.
+description: "Covers CubeSats with cadbuildr.space.cubesat: 1U-12U structures, PC/104 stacks, panels, deployers and CDS fit checks. Read before modelling a smallsat."
 ---
 
 # CubeSats (`cadbuildr-space`, `cadbuildr.space.cubesat`)
