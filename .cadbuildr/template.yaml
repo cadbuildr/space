@@ -1,0 +1,4 @@
+models:
+  cubesat-3u:
+    title: 3U CubeSat
+    file: examples/generic_3u.py
